@@ -1,2 +1,5 @@
 #!/usr/bin/env ruby
-exec "./bin/rails", "server", *ARGV
+
+system "docker compose up -d"
+
+exec "bundle", "exec", "falcon", "serve", "-b", "http://localhost:3000", *ARGV
