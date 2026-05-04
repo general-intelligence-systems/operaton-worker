@@ -1,24 +1,39 @@
-# README
+# operaton-worker
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+External task worker for the Operaton (Camunda 7) BPMN engine.
 
-Things you may want to cover:
+## Setup
 
-* Ruby version
+This repo contains the `operaton-worker` gem located in `./engines/operaton-worker`.
+The root directory of this project is itself a **complete working example** of `operaton-worker` that can be run locally or deployed.
 
-* System dependencies
+### Engine only
 
-* Configuration
+```
+bundle add operaton-worker
+```
 
-* Database creation
+### Standalone app
 
-* Database initialization
+```
+git clone https://github.com/general-intelligence-systems/operaton-worker
+cd operaton-worker
+bin/setup
+```
 
-* How to run the test suite
+## Testing
 
-* Services (job queues, cache servers, search engines, etc.)
+Docker Compose provides a PostgreSQL test database (port 6432) and an Operaton instance (port 8000). Engine tests run against the real Operaton engine.
 
-* Deployment instructions
+```bash
+# Start docker services (if not already running)
+docker compose up -d
 
-* ...
+# Run engine tests from within the engine directory
+cd engines/operaton-worker
+RAILS_ENV=test bin/rails db:create db:migrate   # first time only
+RAILS_ENV=test bin/rails test
+
+# Run a single test file
+RAILS_ENV=test bin/rails test test/path/to/your_test.rb
+```

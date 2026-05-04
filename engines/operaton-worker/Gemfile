@@ -1,3 +1,8 @@
 source "https://rubygems.org"
 
+# Specify your gem's dependencies in operaton.gemspec.
 gemspec
+
+gem "puma"
+gem "pg"
+gem "propshaft"
