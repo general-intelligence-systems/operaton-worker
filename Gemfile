@@ -25,4 +25,5 @@ group :development do
 end
 
 gem "operaton-worker", path: "engines/operaton-worker"
-#gem "rails-active-ui", "~> 0.3"
+gem "bpmn-js-rails", path: "engines/bpmn-js-rails"
+gem "rails-active-ui", "~> 0.3"

@@ -1,0 +1,7 @@
+class AddTemplateIdToBpmnJsRailsForms < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    add_reference :bpmn_js_rails_forms, :form_template,
+      null: true,
+      foreign_key: { to_table: :bpmn_js_rails_form_templates }
+  end
+end

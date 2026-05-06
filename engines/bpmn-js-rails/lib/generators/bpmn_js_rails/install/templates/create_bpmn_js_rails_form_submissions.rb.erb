@@ -1,0 +1,14 @@
+class CreateBpmnJsRailsFormSubmissions < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :bpmn_js_rails_form_submissions do |t|
+      t.references :form_version, null: false, foreign_key: { to_table: :bpmn_js_rails_form_versions }
+      t.json :data, null: false, default: {}
+      t.string :status, null: false, default: "draft"
+      t.datetime :submitted_at
+
+      t.timestamps
+    end
+
+    add_index :bpmn_js_rails_form_submissions, :status
+  end
+end

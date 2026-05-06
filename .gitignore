@@ -1,4 +1,5 @@
 /.bundle
+.claude
 /.env*
 /log/*
 /tmp/*
@@ -9,3 +10,4 @@
 .direnv
 *.swo
 *.swp
+/docs/

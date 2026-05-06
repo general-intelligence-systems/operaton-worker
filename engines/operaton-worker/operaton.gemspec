@@ -11,10 +11,13 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.2"
 
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
-    Dir["{app,config,lib}/**/*", "operaton.gemspec"]
+    Dir["{app,config,data,lib}/**/*", "operaton.gemspec"]
   end
 
   spec.add_dependency "rails", ">= 8.0"
   spec.add_dependency "async-http"
   spec.add_dependency "async-service"
+  spec.add_dependency "json_schemer", "~> 2.5"
+  spec.add_dependency "nokogiri"
+  spec.add_dependency "string_builder", "~> 1.2"
 end

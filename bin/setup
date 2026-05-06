@@ -18,6 +18,10 @@ FileUtils.chdir APP_ROOT do
   #   FileUtils.cp "config/database.yml.sample", "config/database.yml"
   # end
 
+  puts "\n== Installing engine migrations =="
+  system! "bin/rails operaton:install:migrations"
+  system! "bin/rails bpmn_js_rails:install:migrations"
+
   puts "\n== Preparing database =="
   system! "bin/rails db:prepare"
   system! "bin/rails db:reset" if ARGV.include?("--reset")

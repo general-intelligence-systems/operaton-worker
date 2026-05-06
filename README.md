@@ -4,13 +4,20 @@ External task worker for the Operaton (Camunda 7) BPMN engine.
 
 ## Setup
 
-This repo contains the `operaton-worker` gem located in `./engines/operaton-worker`.
-The root directory of this project is itself a **complete working example** of `operaton-worker` that can be run locally or deployed.
+This repo contains two engines in `./engines/`:
 
-### Engine only
+- **operaton-worker** — external task worker client and poller for Operaton
+- **bpmn-js-rails** — bpmn.io diagram editor and viewer for Rails
+
+The root directory is itself a **complete working example** that can be run locally or deployed.
+
+### Engines only
 
 ```
-bundle add operaton-worker
+bundle add operaton-worker bpmn-js-rails
+bin/rails operaton:install:migrations
+bin/rails bpmn_js_rails:install:migrations
+bin/rails db:migrate
 ```
 
 ### Standalone app
@@ -23,7 +30,7 @@ bin/setup
 
 ## Testing
 
-Docker Compose provides a PostgreSQL test database (port 6432) and an Operaton instance (port 8000). Engine tests run against the real Operaton engine.
+Docker Compose provides a PostgreSQL test database (port 6432) and an Operaton instance (port 8080). Engine tests run against the real Operaton engine.
 
 ```bash
 # Start docker services (if not already running)
@@ -35,5 +42,5 @@ RAILS_ENV=test bin/rails db:create db:migrate   # first time only
 RAILS_ENV=test bin/rails test
 
 # Run a single test file
-RAILS_ENV=test bin/rails test test/path/to/your_test.rb
+RAILS_ENV=test bin/rails test test/operaton/client_test.rb
 ```

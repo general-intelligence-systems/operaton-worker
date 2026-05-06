@@ -1,0 +1,13 @@
+class CreateBpmnJsRailsFormVersions < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :bpmn_js_rails_form_versions do |t|
+      t.references :form, null: false, foreign_key: { to_table: :bpmn_js_rails_forms }
+      t.integer :version_number, null: false
+      t.json :schema, null: false
+
+      t.timestamps
+    end
+
+    add_index :bpmn_js_rails_form_versions, [:form_id, :version_number], unique: true
+  end
+end

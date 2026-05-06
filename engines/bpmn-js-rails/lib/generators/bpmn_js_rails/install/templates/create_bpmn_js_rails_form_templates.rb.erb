@@ -1,0 +1,13 @@
+class CreateBpmnJsRailsFormTemplates < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :bpmn_js_rails_form_templates do |t|
+      t.string :name, null: false
+      t.text :description
+      t.json :schema, null: false
+
+      t.timestamps
+    end
+
+    add_index :bpmn_js_rails_form_templates, :name
+  end
+end

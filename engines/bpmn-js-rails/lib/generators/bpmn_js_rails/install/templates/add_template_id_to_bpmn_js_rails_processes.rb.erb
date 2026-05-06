@@ -1,0 +1,7 @@
+class AddTemplateIdToBpmnJsRailsProcesses < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    add_reference :bpmn_js_rails_processes, :process_template,
+      null: true,
+      foreign_key: { to_table: :bpmn_js_rails_process_templates }
+  end
+end

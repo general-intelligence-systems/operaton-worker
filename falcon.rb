@@ -1,7 +1,16 @@
 #!/usr/bin/env -S falcon-host
 # frozen_string_literal: true
 
+require "bundler/setup"
 require "falcon/environment/rack"
+require "async/service/managed/environment"
+require "operaton/poller_service"
+
+class SolidQueueService < Async::Service::Managed::Service
+  def run(instance, evaluator)
+    SolidQueue::Supervisor.start(mode: :async)
+  end
+end
 
 hostname = File.basename(__dir__)
 
@@ -24,3 +33,18 @@ service hostname do
 			.with(protocol: Async::HTTP::Protocol::HTTP11)
 	end
 end
+
+service "operaton-poller" do
+  include Async::Service::Managed::Environment
+  preload "preload.rb"
+  service_class Operaton::WorkerService
+  count 1
+end
+
+service "solid-queue" do
+  include Async::Service::Managed::Environment
+  preload "preload.rb"
+  service_class SolidQueueService
+  count 1
+end
+

@@ -1,0 +1,16 @@
+class CreateBpmnJsRailsForms < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :bpmn_js_rails_forms do |t|
+      t.string :name, null: false
+      t.text :description
+      t.json :schema, null: false, default: { type: "default", components: [] }
+      t.string :status, null: false, default: "draft"
+      t.datetime :deleted_at
+
+      t.timestamps
+    end
+
+    add_index :bpmn_js_rails_forms, :status
+    add_index :bpmn_js_rails_forms, :deleted_at
+  end
+end

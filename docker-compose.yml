@@ -6,6 +6,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: operaton
     ports:
       - "5432:5432"
     volumes:
@@ -24,12 +25,12 @@ services:
     image: operaton/operaton:latest
     environment:
       DB_DRIVER: org.postgresql.Driver
-      DB_URL: jdbc:postgresql://postgres:5432/operaton
+      DB_URL: jdbc:postgresql://db:5432/operaton
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
-      WAIT_FOR: postgres:5432
+      WAIT_FOR: db:5432
     ports:
-      - "8000:8000"
+      - "8080:8080"
     depends_on:
       db:
         condition: service_started

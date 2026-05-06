@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                  id="Definitions_1"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+
+  <bpmn:process id="OrderProcess" name="Order Processing" isExecutable="true" camunda:historyTimeToLive="180">
+
+    <bpmn:startEvent id="StartEvent" name="Order received">
+      <bpmn:outgoing>Flow1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:serviceTask id="ValidateOrder" name="Validate Order"
+                      camunda:type="external" camunda:topic="order_process">
+      <bpmn:incoming>Flow1</bpmn:incoming>
+      <bpmn:outgoing>Flow2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="ProcessPayment" name="Process Payment"
+                      camunda:type="external" camunda:topic="payment">
+      <bpmn:incoming>Flow2</bpmn:incoming>
+      <bpmn:outgoing>Flow3</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:sendTask id="SendConfirmation" name="Send Confirmation"
+                   camunda:type="external" camunda:topic="order_process">
+      <bpmn:incoming>Flow3</bpmn:incoming>
+      <bpmn:outgoing>Flow4</bpmn:outgoing>
+    </bpmn:sendTask>
+
+    <bpmn:endEvent id="EndEvent" name="Order completed">
+      <bpmn:incoming>Flow5</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="MessageEndEvent" name="Notify warehouse">
+      <bpmn:incoming>Flow4</bpmn:incoming>
+      <bpmn:messageEventDefinition camunda:type="external" camunda:topic="warehouse" />
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow1" sourceRef="StartEvent" targetRef="ValidateOrder" />
+    <bpmn:sequenceFlow id="Flow2" sourceRef="ValidateOrder" targetRef="ProcessPayment" />
+    <bpmn:sequenceFlow id="Flow3" sourceRef="ProcessPayment" targetRef="SendConfirmation" />
+    <bpmn:sequenceFlow id="Flow4" sourceRef="SendConfirmation" targetRef="MessageEndEvent" />
+    <bpmn:sequenceFlow id="Flow5" sourceRef="SendConfirmation" targetRef="EndEvent" />
+
+  </bpmn:process>
+</bpmn:definitions>

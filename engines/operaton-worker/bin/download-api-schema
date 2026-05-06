@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+wget https://docs.operaton.org/reference/latest/rest-api/operaton-rest-api.json
+

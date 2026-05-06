@@ -1,0 +1,13 @@
+class CreateBpmnJsRailsDecisionTemplates < ActiveRecord::Migration[<%= ActiveRecord::Migration.current_version %>]
+  def change
+    create_table :bpmn_js_rails_decision_templates do |t|
+      t.string :name, null: false
+      t.text :description
+      t.text :xml, null: false
+
+      t.timestamps
+    end
+
+    add_index :bpmn_js_rails_decision_templates, :name
+  end
+end

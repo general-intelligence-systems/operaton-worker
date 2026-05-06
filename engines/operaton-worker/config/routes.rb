@@ -1,18 +1,17 @@
 # frozen_string_literal: true
 
 Operaton::Engine.routes.draw do
-  # Discovery endpoint: returns list of registered topic names.
-  get "topics", to: "topic#index"
+  get  "topics",             to: "topic#index"
+  post "topics/:topic_name", to: "topic#create"
 
-  # Dynamic dispatch: resolves topic_name to the matching *Topic controller.
-  post "topics/:topic_name", to: ->(env) {
-    topic_name = env["action_dispatch.request.path_parameters"][:topic_name]
-    klass = "#{topic_name}_topic".classify.safe_constantize
-
-    unless klass && klass < Operaton::TopicController
-      return [404, { "Content-Type" => "application/json" }, ['{"error":"unknown topic"}']]
-    end
-
-    klass.action(:create).call(env)
-  }
+  scope "rest" do
+    get    "/",                  to: "resources#root",   as: :rest_root
+    get    ":resource",          to: "resources#index",  as: :resource_index,  constraints: { resource: /[^\/]+/ }
+    get    ":resource/new",      to: "resources#new",    as: :resource_new,    constraints: { resource: /[^\/]+/ }
+    post   ":resource",          to: "resources#create",                       constraints: { resource: /[^\/]+/ }
+    get    ":resource/:id",      to: "resources#show",   as: :resource_show,   constraints: { resource: /[^\/]+/, id: /[^\/]+/ }
+    get    ":resource/:id/edit", to: "resources#edit",   as: :resource_edit,   constraints: { resource: /[^\/]+/, id: /[^\/]+/ }
+    put    ":resource/:id",      to: "resources#update",                       constraints: { resource: /[^\/]+/, id: /[^\/]+/ }
+    patch  ":resource/:id",      to: "resources#update",                       constraints: { resource: /[^\/]+/, id: /[^\/]+/ }
+  end
 end
